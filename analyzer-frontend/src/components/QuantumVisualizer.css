@@ -1,0 +1,321 @@
+/* QuantumVisualizer.css - Professional styles for Quantum Visualizer */
+
+:root {
+  --primary: #6e44ff;
+  --secondary: #ff4db8;
+  --accent: #1ce1ff;
+  --dark: #0a0e23;
+  --light: #ffffff;
+  --gray: #a9b3c9;
+  --surface: rgba(255, 255, 255, 0.05);
+  --surface-border: rgba(255, 255, 255, 0.10);
+  --divider: rgba(255, 255, 255, 0.08);
+}
+
+body, .quantum-bg {
+  background: linear-gradient(135deg, var(--dark) 0%, #1a1f4d 100%);
+  color: var(--light);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.6;
+}
+
+/* Ensure page fills viewport height for consistent gradient */
+.quantum-bg {
+  min-height: 100vh;
+}
+
+/* Live background canvas layering */
+.live-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.55;
+}
+
+.reduce-motion .live-bg { opacity: 0.35; }
+.pause-visuals .live-bg { opacity: 0.12; }
+
+/* Lift app content above background */
+header, main, footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* Removed duplicate variable definitions below :root */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+
+/* Removed misplaced overflow-x: hidden; */
+/* Features Section Grid and Card Styles */
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 40px;
+  margin-top: 40px;
+}
+.feature-card {
+  background: var(--surface);
+  border-radius: 20px;
+  padding: 36px 32px;
+  box-shadow: 0 4px 32px rgba(28, 225, 255, 0.08);
+  border: 1.5px solid var(--surface-border);
+  transition: transform 0.3s, box-shadow 0.3s;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.feature-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 12px 36px rgba(110, 68, 255, 0.18);
+}
+.feature-icon {
+  font-size: 2.8rem;
+  margin-bottom: 24px;
+  color: var(--accent);
+}
+.feature-card h3 {
+  font-size: 1.6rem;
+  margin-bottom: 16px;
+  color: var(--light);
+  font-weight: 700;
+}
+.feature-card p {
+  color: var(--gray);
+  font-size: 1.08rem;
+}
+nav ul {
+  display: flex;
+  list-style: none;
+  gap: 32px;
+}
+nav a {
+  color: var(--gray);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s;
+  font-size: 1.1rem;
+}
+nav a:hover {
+  color: var(--accent);
+}
+.cta-button {
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  color: white;
+  border: none;
+  padding: 14px 32px;
+  border-radius: 30px;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 1.1rem;
+  box-shadow: 0 5px 15px rgba(110, 68, 255, 0.18);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.cta-button:hover {
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 8px 24px rgba(110, 68, 255, 0.28);
+}
+
+.hero {
+  padding: 160px 0 100px;
+  text-align: center;
+  position: relative;
+}
+.hero-content {
+  max-width: 800px;
+  margin: 0 auto;
+}
+.hero h1 {
+  font-size: 3.5rem;
+  margin-bottom: 20px;
+  background: linear-gradient(90deg, var(--accent), var(--secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero p {
+  font-size: 1.2rem;
+  color: var(--gray);
+  margin-bottom: 40px;
+}
+.hero-buttons {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  margin-bottom: 60px;
+}
+.primary-btn {
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  color: white;
+  padding: 12px 30px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.secondary-btn {
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  padding: 12px 30px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s;
+}
+.primary-btn:hover, .secondary-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(110, 68, 255, 0.4);
+}
+.hero-visualization {
+  background: var(--surface);
+  border-radius: 20px;
+  padding: 30px;
+  margin-top: 40px;
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--surface-border);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* Header */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: linear-gradient(180deg, rgba(10,14,35,0.9) 0%, rgba(10,14,35,0.4) 100%);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--divider);
+}
+.header-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 0;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+}
+.logo-icon {
+  font-size: 1.5rem;
+  color: var(--accent);
+}
+
+/* Section titles and spacing */
+.features, .demo, .cta {
+  padding: 80px 0;
+}
+.section-title {
+  text-align: center;
+  margin-bottom: 36px;
+}
+.section-title h2 {
+  font-size: 2.2rem;
+  margin: 0 0 12px 0;
+}
+.section-title p {
+  color: var(--gray);
+  max-width: 800px;
+  margin: 0 auto;
+}
+.features::before, .demo::before, .cta::before {
+  content: "";
+  display: block;
+  height: 1px;
+  background: var(--divider);
+  margin-bottom: 60px;
+}
+
+/* Demo section */
+.demo-content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 40px;
+  align-items: center;
+}
+.demo-text h2 {
+  font-size: 2rem;
+  margin-bottom: 12px;
+}
+.demo-text p {
+  color: var(--gray);
+  margin-bottom: 16px;
+}
+.demo-visual {
+  background: var(--surface);
+  border: 1px solid var(--surface-border);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+.quantum-circuit {
+  position: relative;
+  height: 180px;
+}
+.qubit-line {
+  position: relative;
+  height: 2px;
+  background: rgba(255,255,255,0.25);
+  margin: 28px 0;
+}
+.quantum-gate {
+  position: absolute;
+  top: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, rgba(110,68,255,0.35), rgba(28,225,255,0.25));
+  border: 1px solid rgba(255,255,255,0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+.gate-1 { left: 40px; top: 10px; }
+.gate-2 { left: 120px; top: 70px; }
+.gate-3 { left: 200px; top: 130px; }
+
+/* CTA */
+.cta {
+  text-align: center;
+}
+.cta h2 {
+  font-size: 2.2rem;
+  margin-bottom: 12px;
+}
+.cta p {
+  color: var(--gray);
+  margin-bottom: 24px;
+}
+
+/* Footer */
+footer {
+  margin-top: 60px;
+  padding: 60px 0 30px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+.footer-content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 28px;
+  margin-bottom: 24px;
+}
+.footer-column h3 {
+  margin-bottom: 10px;
+}
+.footer-column p, .footer-column a {
+  color: var(--gray);
+}
+.footer-column a:hover {
+  color: var(--accent);
+}
+.social-icons a {
+  margin-right: 12px;
+}
+.copyrigh
